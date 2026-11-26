@@ -14,6 +14,12 @@ import { join } from "node:path";
 const GREETING =
   "Hi, you've reached Miso. I'm napping in the box your bed came in. Leave a message; I'll knock it off the table at 4am.";
 
+if (GREETING.length < 1 || GREETING.length > 120 || GREETING.trim().length === 0) {
+  throw new Error(
+    `Invalid greeting: expected 1-120 non-whitespace characters, got ${GREETING.length} characters`,
+  );
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), GREETING, "utf8");
